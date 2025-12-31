@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Blessing Archives</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Special+Elite&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background-color: #f3efea;
+            color: #8b6f6f;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Texture papier ancien */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://www.transparenttextures.com/patterns/paper.png');
+            opacity: 0.4;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Effet vignette vintage */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, transparent 0%, rgba(101,67,33,0.2) 100%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .rose-border-top,
+        .rose-border-bottom {
+            height: 40px;
+            background: linear-gradient(90deg, #d4a5a5 0%, #c99494 50%, #d4a5a5 100%);
+            position: relative;
+            box-shadow: inset 0 2px 6px rgba(0,0,0,0.3);
+            border-top: 2px solid rgba(139,111,111,0.3);
+            border-bottom: 2px solid rgba(139,111,111,0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 40px;
+            background-color: #f3efea;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 0 60px rgba(0,0,0,0.15);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 80px;
+            padding: 40px 0;
+            border-bottom: 2px solid rgba(139,111,111,0.2);
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            letter-spacing: 8px;
+            color: #7a5d5d;
+            margin-bottom: 25px;
+            font-weight: 700;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.15);
+            text-transform: uppercase;
+        }
+
+        .header .subtitle {
+            font-size: 1.8rem;
+            font-style: italic;
+            color: #8b6f6f;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+            letter-spacing: 2px;
+        }
+
+        .header .tagline {
+            font-size: 1.4rem;
+            font-style: italic;
+            color: #a08080;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            letter-spacing: 1px;
+        }
+
+        .content-wrapper {
+            display: flex;
+            gap: 80px;
+            align-items: flex-start;
+            margin-top: 60px;
+        }
+
+        .left-section {
+            flex: 1;
+        }
+
+        .right-section {
+            flex: 1;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-style: italic;
+            color: #7a5d5d;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-weight: 600;
+        }
+
+        .rose-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #c99494 0%, #d4a5a5 100%);
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            flex-shrink: 0;
+        }
+
+        .rose-icon::before {
+            content: '🌹';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 28px;
+        }
+
+        .section-text {
+            font-size: 1.3rem;
+            line-height: 2;
+            font-style: italic;
+            margin-bottom: 60px;
+            padding-left: 70px;
+            color: #7a5d5d;
+            text-align: justify;
+            font-weight: 300;
+            font-family: 'Special Elite', cursive;
+        }
+
+        .section-text em {
+            color: #c99494;
+            font-weight: bold;
+            font-style: normal;
+        }
+
+        .section-text strong {
+            color: #b67878;
+            font-style: normal;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .gallery-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-style: italic;
+            color: #8b6f6f;
+            text-align: center;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+        }
+
+        .gallery-container {
+            position: relative;
+            height: 750px;
+        }
+
+        .polaroid {
+            position: absolute;
+            background: #fefef8;
+            padding: 15px;
+            padding-bottom: 50px;
+            box-shadow: 
+                0 6px 12px rgba(0,0,0,0.35),
+                0 2px 4px rgba(0,0,0,0.25),
+                inset 0 0 50px rgba(139,111,111,0.08);
+            transform: rotate(-3deg);
+            border: 1px solid rgba(139,111,111,0.15);
+            transition: transform 0.4s ease, box-shadow 0.4s ease, z-index 0s 0.4s;
+        }
+
+        .polaroid:hover {
+            transform: scale(1.15) rotate(0deg) !important;
+            box-shadow: 
+                0 12px 24px rgba(0,0,0,0.45),
+                0 4px 8px rgba(0,0,0,0.3);
+            z-index: 100 !important;
+            transition: transform 0.4s ease, box-shadow 0.4s ease, z-index 0s;
+        }
+
+        .polaroid img {
+            width: 160px;
+            height: 160px;
+            object-fit: cover;
+            display: block;
+            filter: sepia(25%) contrast(95%) brightness(105%) saturate(90%);
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .polaroid::after {
+            content: '🌹';
+            position: absolute;
+            bottom: 12px;
+            right: 18px;
+            font-size: 22px;
+            opacity: 0.8;
+        }
+
+        .polaroid:nth-child(1) {
+            top: 50px;
+            left: 20px;
+            transform: rotate(-8deg);
+            z-index: 5;
+        }
+
+        .polaroid:nth-child(2) {
+            top: 20px;
+            left: 200px;
+            transform: rotate(5deg);
+            z-index: 4;
+        }
+
+        .polaroid:nth-child(3) {
+            top: 80px;
+            right: 100px;
+            transform: rotate(-5deg);
+            z-index: 6;
+        }
+
+        .polaroid:nth-child(4) {
+            top: 240px;
+            left: 200px;
+            transform: rotate(8deg);
+            z-index: 3;
+        }
+
+        .polaroid:nth-child(5) {
+            top: 270px;
+            left: 30px;
+            transform: rotate(-12deg);
+            z-index: 2;
+        }
+
+        .polaroid:nth-child(6) {
+            top: 300px;
+            right: 80px;
+            transform: rotate(4deg);
+            z-index: 7;
+        }
+
+        .polaroid:nth-child(7) {
+            bottom: 180px;
+            left: 40px;
+            transform: rotate(6deg);
+            z-index: 8;
+        }
+
+        .polaroid:nth-child(8) {
+            bottom: 140px;
+            left: 220px;
+            transform: rotate(-7deg);
+            z-index: 4;
+        }
+
+        .polaroid:nth-child(9) {
+            bottom: 160px;
+            right: 60px;
+            transform: rotate(10deg);
+            z-index: 3;
+        }
+
+        .polaroid:nth-child(10) {
+            bottom: 20px;
+            right: 100px;
+            transform: rotate(-4deg);
+            z-index: 5;
+        }
+
+        .signature {
+            margin-top: 40px;
+            text-align: left;
+            padding-left: 70px;
+        }
+
+        .signature p {
+            font-size: 1.5rem;
+            font-style: italic;
+            margin-bottom: 8px;
+            color: #7a5d5d;
+            font-weight: 300;
+            font-family: 'Special Elite', cursive;
+        }
+
+        .signature p:last-child {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #b67878;
+            font-weight: 600;
+        }
+
+        .balloon {
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 45px;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.2));
+        }
+
+        @media (max-width: 900px) {
+            .content-wrapper {
+                flex-direction: column;
+                gap: 60px;
+            }
+            
+            .header h1 {
+                font-size: 3rem;
+            }
+            
+            .gallery-container {
+                height: 900px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="rose-border-top"></div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>Les Archives de Blessing</h1>
+            <p class="subtitle">— Ton Jour —</p>
+            <p class="tagline">Joyeux anniversaire</p>
+        </div>
+
+        <div class="content-wrapper">
+            <div class="left-section">
+                <div class="section">
+                    <div class="section-title">
+                        <div class="rose-icon"></div>
+                        <span>Le Jour Où Tout a Changé</span>
+                    </div>
+                    <p class="section-text">
+                        Je suis venu à <em>"Youth Explore"</em> simplement pour capturer des images, sans savoir que c'est toi qui allais capturer mon cœur. 
+                    <br><br>
+                    D'un jour à l'autre, ma vision du monde a changé. <strong>Blessing</strong>, tu n'es plus seulement un sujet dans mon objectif, tu es devenue la lumière de ma vie. Chaque photo ici est un fragment de cette chance que j'ai de te connaître.
+                    </p>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">
+                        <div class="rose-icon"></div>
+                        <span>Notre Histoire</span>
+                    </div>
+                    <p class="section-text">
+                        Chaque instant partagé avec toi devient un trésor gravé dans ma mémoire. Ces moments où nos regards se croisent, où nos rires résonnent ensemble, où le temps semble suspendu... Tout cela forme le récit d'une histoire unique, celle de nous deux. À travers l'objectif, j'ai découvert bien plus que des images : j'ai découvert l'essence même de ce qui fait battre mon cœur.
+                    </p>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">
+                        <div class="rose-icon"></div>
+                        <span>Pour l'Éternité...</span>
+                    </div>
+                    <p class="section-text">
+                        Que ces photos traversent le temps comme un témoignage de notre amour. Que chaque sourire capturé, chaque regard échangé, reste gravé pour l'éternité. Car tu n'es pas seulement présente dans ces images, tu es présente dans chaque battement de mon cœur, aujourd'hui et pour toujours.
+                    </p>
+                    <div class="signature">
+                        <p>Avec tout mon amour,</p>
+                        <p>Blessing</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-section">
+                <p class="gallery-title">Galerie de Souvenirs</p>
+                <div class="gallery-container">
+                    <div class="polaroid">
+                        <img src="img1.jpeg" alt="Photo 1">
+                    </div>
+                    <div class="polaroid">
+                        <img src="img2.jpeg" alt="Photo 2">
+                    </div>
+                    <div class="polaroid">
+                        <img src="img3.jpeg" alt="Photo 3">
+                    </div>
+                    <div class="polaroid">
+                        <img src="img4.jpeg" alt="Photo 4">
+                    </div>
+                    <div class="polaroid">
+                        <img src="img5.jpeg" alt="Photo 5">
+                    </div>
+                    <div class="polaroid">
+                        <img src="img6.jpeg" alt="Photo 6">
+                    </div>
+                    <div class="polaroid">
+                        <img src="img7.jpeg" alt="Photo 7">
+                    </div>
+                    <div class="polaroid">
+                        <img src="img8.jpeg" alt="Photo 8">
+                    </div>
+                    <div class="polaroid">
+                        <img src="img9.jpeg" alt="Photo 9">
+                    </div>
+                    <div class="polaroid">
+                        <img src="img10.jpeg" alt="Photo 10">
+                    </div>
+                    <div class="balloon">🎈</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="rose-border-bottom"></div>
+</body>
+</html>
